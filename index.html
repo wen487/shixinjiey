@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content, user-scalable=no">
+  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#4FA8E8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2304,5 +2305,71 @@
 <script src="js/partner-freewill.js?v=20260902f"></script>
 <script src="js/account.js?v=20260902a"></script>
 
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾心界</title>
+<!-- PWA manifest -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#4FA8FF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="./favicon.svg">
+</head>
+<body>
+<h2>拾心界 PWA</h2>
+<p>最小化/切走标签页，点下方测试按钮，会弹出系统通知</p>
+<button id="testNotifyBtn">测试发送一条消息通知</button>
+
+<script>
+// 1. 请求通知权限
+async function askNotifyPermission() {
+  if (!('Notification' in window)) {
+    alert("你的浏览器不支持系统通知");
+    return false;
+  }
+  const res = await Notification.requestPermission();
+  return res === 'granted';
+}
+
+// 2. 发送通知函数（优先用SW后台通知，降级普通通知）
+async function sendNotify(title, body, chatId="") {
+  const reg = await navigator.serviceWorker?.ready;
+  if(reg){
+    reg.showNotification(title,{
+      body,
+      icon:'./favicon.svg',
+      badge:'./favicon.svg',
+      data:{chatId}
+    })
+  }else{
+    const n = new Notification(title,{body,icon:'./favicon.svg'});
+    n.onclick = ()=>{
+      window.focus();
+      if(chatId) location.hash = `chat/${chatId}`;
+      n.close();
+    }
+  }
+}
+
+// 3. 页面加载，延迟注册SW + 申请权限
+window.addEventListener('load',async ()=>{
+  // 注册service worker
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(r=>console.log("SW注册成功",r))
+      .catch(err=>console.error("SW注册失败",err));
+  }
+  // 申请通知权限
+  await askNotifyPermission();
+})
+
+// 测试按钮绑定事件
+document.getElementById('testNotifyBtn').onclick = async ()=>{
+  await sendNotify("拾心界", "你收到一条新消息！", "chat001");
+}
+</script>
 </body>
 </html>
