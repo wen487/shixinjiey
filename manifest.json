@@ -3,8 +3,8 @@
   "short_name": "拾心界",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#1a1a2e",
-  "theme_color": "#4FA8FF",
+  "theme_color": "#EEA7AE",
+  "background_color": "#EEA7AE"
   "description": "拾心界 - 聊天手帐空间",
   "icons": [
     {
