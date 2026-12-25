@@ -6,25 +6,25 @@
    ================================================================ */
 :root,
 [data-theme="default"] {
-  --primary: #B8DCF0;
-  --primary-rgb: 184,220,240;
-  --primary-light: #D8EEF8;
-  --panel-light: #F4F8FB;
-  --primary-dark: #98C0D8;
-  --primary-soft: #A6CAE4;
-  --primary-bg: #F0F6FA;
+  --primary: #EEA7AE;
+  --primary-rgb: 238,167,174;
+  --primary-light: #F8DDE1;
+  --panel-light: #FFF6F7;
+  --primary-dark: #D9828C;
+  --primary-soft: #F4C4C9;
+  --primary-bg: #FDF0F2;
 
   --accent: #D0C8E8;
   --accent-rgb: 208,200,232;
   --accent-light: #E8E0F5;
   --accent-dark: #B0A8C8;
 
-  --bg-main: #F0F4F8;
+  --bg-main: #FBF1F3;
   --bg-card: rgba(255,255,255,0.55);
   --bg-card-hover: rgba(255,255,255,0.75);
   --bg-input: rgba(255,255,255,0.60);
   --bg-overlay: rgba(225,220,230,0.80);
-  --bg-gradient: linear-gradient(160deg, #D8EEF8, #F0F6FA 55%, #E8F4FB);
+  --bg-gradient: linear-gradient(160deg, #F8DDE1, #FDF0F2 55%, #FBE9EC);
 
   --text-dark: #3A4050;
   --text-medium: #606878;
@@ -37,7 +37,7 @@
   --shadow-sm: 0 2px 8px rgba(160,170,190,0.06);
   --shadow-md: 0 4px 16px rgba(160,170,190,0.08);
   --shadow-lg: 0 8px 32px rgba(160,170,190,0.10), 0 2px 8px rgba(160,170,190,0.05);
-  --shadow-glow: 0 0 20px rgba(184,220,240,0.20);
+  --shadow-glow: 0 0 20px rgba(238,167,174,0.20);
 
   --glass-bg: rgba(255,255,255,0.50);
   --glass-border: 1px solid rgba(255,255,255,0.60);
