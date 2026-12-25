@@ -350,49 +350,7 @@
   margin: 0 16px;
 }
 
-/* ===== 底部导航改成粉色 ===== */
-:root {
-  --my-pink: #f6aeb8;
-  --my-pink-deep: #ef8fa0;
-}
-
-/* 如果底部导航用的是这些类，就直接生效 */
-.bottom-nav,
-.bottom-navigation,
-.tab-bar,
-.tabbar,
-.footer-nav,
-.bottom-bar,
-.bottom,
-#bottomNav,
-#tabBar {
-  background-color: var(--my-pink) !important;
-  background: var(--my-pink) !important;
-}
-
-/* 如果底部导航里面还有一层，也一起改 */
-.bottom-nav *,
-.tab-bar *,
-.bottom-bar * {
-  background-color: transparent;
-}
-
-/* 如果最底下那条是安全区，就单独补上 */
-.bottom-nav::after,
-.tab-bar::after,
-.bottom-bar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: env(safe-area-inset-bottom, 0px);
-  background-color: var(--my-pink) !important;
-}
-
-/* 如果导航本身有 padding-bottom，直接让它的背景覆盖到底 */
-.bottom-nav,
-.tab-bar,
+/
 .bottom-bar {
   padding-bottom: env(safe-area-inset-bottom, 0px) !important;
 }
